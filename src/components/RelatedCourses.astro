@@ -8,12 +8,12 @@ const { currentSlug } = Astro.props;
 
 const allCourses = [
   { slug: 'les-mills', label: 'Les Mills', description: 'Programmes fitness reconnus dans le monde entier, rythmés par la musique.', image: `${base}assets/cours-barre-16x9-victoryfit.webp` },
-  { slug: 'trampoline', label: 'Trampoline', description: 'Rebondir, se dépasser et brûler des calories en protégeant ses articulations.', image: 'https://images.unsplash.com/photo-1692188105790-e15f93ed4adb?w=600&q=80' },
+  { slug: 'trampoline', label: 'Trampoline', description: 'Rebondir, se dépasser et brûler des calories en protégeant ses articulations.', image: `${base}assets/trampoline-groupe-16x9-victoryfit.webp` },
   { slug: 'boxe-training', label: 'Boxe Training', description: 'Défoulement total inspiré des sports de combat, zéro contact.', image: 'https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=600&q=80' },
   { slug: 'cardio-training', label: 'Cardio Training', description: 'HIIT et entraînement cardio haute intensité.', image: `${base}assets/salle-cardio-16x9-victoryfit.webp` },
   { slug: 'body-sculpt', label: 'Body Sculpt', description: 'Renforcement musculaire complet au poids du corps et avec charges légères.', image: `${base}assets/squat-binome-16x9-victoryfit.webp` },
   { slug: 'step-freestyle', label: 'Step Freestyle', description: 'Chorégraphies dynamiques sur step, cardio et coordination.', image: `${base}assets/step-16x9-victoryfit.webp` },
-  { slug: 'sport-doux', label: 'Sport Doux', description: 'Yoga, Pilates, stretching — bien-être et souplesse.', image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80' },
+  { slug: 'sport-doux', label: 'Sport Doux', description: 'Yoga, Pilates, stretching — bien-être et souplesse.', image: `${base}assets/stretching-16x9-victoryfit.webp` },
 ];
 
 const related = allCourses.filter(c => c.slug !== currentSlug);

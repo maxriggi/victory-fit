@@ -12,7 +12,7 @@ const base = import.meta.env.BASE_URL;
     title="Sport Doux & Relaxation"
     highlightWord="Relaxation"
     subtitle="Yoga, pilates, stretching — des séances dédiées au bien-être, à la récupération et à l'équilibre du corps.<br><strong>Prendre soin de soi, c'est aussi du sport.</strong>"
-    backgroundImage="https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=1920&q=80"
+    backgroundImage={`${base}assets/stretching-16x9-victoryfit.webp`}
     ctas={[
       { label: 'Voir le planning', href: `${base}planning`, variant: 'primary' },
       { label: 'Essai gratuit', href: `${base}cours-essai`, variant: 'secondary' },
@@ -22,8 +22,8 @@ const base = import.meta.env.BASE_URL;
   <ContentSection
     label="Les activités"
     title="Trois disciplines, un objectif : le bien-être"
-    mediaSrc="https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=800&q=80"
-    mediaAlt="Yoga et Pilates"
+    mediaSrc={`${base}assets/stretching-victoryfit.webp`}
+    mediaAlt="Séance de stretching chez Victory Fit"
     mediaPosition="right"
   >
     <p><strong>Yoga</strong> — postures, respiration et méditation pour la souplesse, la force intérieure et la réduction du stress.</p>

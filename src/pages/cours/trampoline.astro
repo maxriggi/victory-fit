@@ -12,7 +12,7 @@ const base = import.meta.env.BASE_URL;
     title="Trampoline"
     highlightWord="Trampoline"
     subtitle="Sautez, rebondissez, dépassez-vous — tout en protégeant vos articulations.<br><strong>Un cardio fun et intense chez Victory Fit.</strong>"
-    backgroundImage="https://images.unsplash.com/photo-1634788699036-dc0d8cff7aca?w=1920&q=80"
+    backgroundImage={`${base}assets/trampoline-groupe-16x9-victoryfit.webp`}
     ctas={[
       { label: 'Voir le planning', href: `${base}planning`, variant: 'primary' },
       { label: 'Essai gratuit', href: `${base}cours-essai`, variant: 'secondary' },
@@ -23,8 +23,9 @@ const base = import.meta.env.BASE_URL;
   <ContentSection
     label="Le concept"
     title="Un entraînement rebondissant, fun et intense"
-    mediaSrc="https://images.unsplash.com/photo-1692188105790-e15f93ed4adb?w=800&q=80"
-    mediaAlt="Cours de trampoline fitness"
+    mediaSrc={`${base}assets/trampoline-squat-3x4-victoryfit.webp`}
+    mediaAlt="Cours de trampoline chez Victory Fit"
+    mediaAspect="3/4"
     mediaPosition="right"
   >
     <p>Le trampoline fitness, c'est un entraînement cardio complet sur mini-trampoline individuel. Chaque participant a son propre trampoline et enchaîne sauts, déplacements et mouvements rythmés par la musique.</p>
@@ -36,8 +37,9 @@ const base = import.meta.env.BASE_URL;
   <ContentSection
     label="Équipement"
     title="Comment ça marche ?"
-    mediaSrc="https://images.unsplash.com/photo-1515080797068-528074601098?w=800&q=80"
-    mediaAlt="Mini-trampoline fitness"
+    mediaSrc={`${base}assets/trampoline-pieds-3x4-victoryfit.webp`}
+    mediaAlt="Mini-trampoline individuel chez Victory Fit"
+    mediaAspect="3/4"
     mediaPosition="left"
     variant="dark"
   >
@@ -55,8 +57,9 @@ const base = import.meta.env.BASE_URL;
   <ContentSection
     label="Les exercices"
     title="Des mouvements variés et rythmés"
-    mediaSrc="https://images.unsplash.com/photo-1692188105790-e15f93ed4adb?w=800&q=80"
-    mediaAlt="Mouvements trampoline"
+    mediaSrc={`${base}assets/trampoline-saut-3x4-victoryfit.webp`}
+    mediaAlt="Sauts sur trampoline en cours collectif"
+    mediaAspect="3/4"
     mediaPosition="right"
   >
     <p>Les séances combinent plusieurs types de mouvements :</p>

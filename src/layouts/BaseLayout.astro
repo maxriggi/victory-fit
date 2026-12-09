@@ -162,7 +162,7 @@ const ogImageURL = new URL(ogImage, Astro.site || 'https://victoryfit.fr');
   <!-- COOKIE BANNER -->
   <div id="cookie-banner" class="cookie-banner" style="display:none;">
     <div class="cookie-banner__inner">
-      <p>Ce site utilise des services tiers (Google Fonts) susceptibles de déposer des cookies. En poursuivant votre navigation, vous acceptez leur utilisation. <a href={`${base}mentions-legales`}>En savoir plus</a></p>
+      <p>Ce site utilise Google Fonts et, si vous l'acceptez, le pixel Meta pour mesurer l'efficacité de nos publicités Facebook et Instagram. <a href={`${base}mentions-legales`}>En savoir plus</a></p>
       <div class="cookie-banner__actions">
         <button id="cookie-accept" class="btn btn--primary" style="font-size: 0.85rem; padding: 0.5rem 1.25rem;">Accepter</button>
         <button id="cookie-refuse" class="btn btn--secondary" style="font-size: 0.85rem; padding: 0.5rem 1.25rem;">Refuser</button>
@@ -182,9 +182,28 @@ const ogImageURL = new URL(ogImage, Astro.site || 'https://victoryfit.fr');
         });
       }
 
-      // Cookie banner
+      // Meta Pixel — chargé uniquement après consentement (RGPD / CNIL)
+      function loadMetaPixel() {
+        if (window.fbq) return;
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '2438445213561049');
+        fbq('track', 'PageView');
+      }
+
+      // Cookie banner (clé v2 : le consentement est redemandé depuis l'ajout du pixel Meta)
+      var CONSENT_KEY = 'vf-cookie-consent-v2';
       var banner = document.getElementById('cookie-banner');
-      var consent = localStorage.getItem('vf-cookie-consent');
+      var consent = localStorage.getItem(CONSENT_KEY);
+      if (consent === 'accepted') {
+        loadMetaPixel();
+      }
       if (!consent && banner) {
         banner.style.display = 'block';
       }
@@ -192,13 +211,14 @@ const ogImageURL = new URL(ogImage, Astro.site || 'https://victoryfit.fr');
       var refuseBtn = document.getElementById('cookie-refuse');
       if (acceptBtn) {
         acceptBtn.addEventListener('click', function() {
-          localStorage.setItem('vf-cookie-consent', 'accepted');
+          localStorage.setItem(CONSENT_KEY, 'accepted');
           banner.style.display = 'none';
+          loadMetaPixel();
         });
       }
       if (refuseBtn) {
         refuseBtn.addEventListener('click', function() {
-          localStorage.setItem('vf-cookie-consent', 'refused');
+          localStorage.setItem(CONSENT_KEY, 'refused');
           banner.style.display = 'none';
         });
       }
